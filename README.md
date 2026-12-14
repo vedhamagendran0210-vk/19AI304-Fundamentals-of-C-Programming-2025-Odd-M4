@@ -4,7 +4,7 @@
 ## 8. Implementation of passing parameters.
 # Ex.No:16
   Implement a C program to read a date in the format DD/MM/YYYY and determine whether the entered date is valid. The program should check the correctness of the day, month, and year, including leap year calculations for February.
-# Date : 
+# Date :12/02/26 
 # Aim:
  To implement a C program that validates a user-entered date using a function without parameters and without return value, ensuring the correctness of day, month, year, and leap year conditions.
 # Algorithm:
@@ -41,7 +41,62 @@
 ### Step 14: 
   Stop
 # Program:
-# Output:
+```
+#include <stdio.h>
+
+void validateDate() {
+    int dd, mm, yy;
+
+    printf("Enter date (DD/MM/YYYY): ");
+    scanf("%d/%d/%d", &dd, &mm, &yy);
+
+    if (yy < 1900 || yy > 9999) {
+        printf("Year is not valid\n");
+        return;
+    }
+
+    if (mm < 1 || mm > 12) {
+        printf("Month is not valid\n");
+        return;
+    }
+
+    if (mm == 2) { 
+        if ((yy % 4 == 0 && yy % 100 != 0) || (yy % 400 == 0)) { 
+            if (dd < 1 || dd > 29) {
+                printf("Date is invalid\n");
+                return;
+            }
+        } else {
+            if (dd < 1 || dd > 28) {
+                printf("Date is invalid\n");
+                return;
+            }
+        }
+    } else if (mm == 4 || mm == 6 || mm == 9 || mm == 11) { 
+        
+        if (dd < 1 || dd > 30) {
+            printf("Date is invalid\n");
+            return;
+        }
+    } else { 
+        if (dd < 1 || dd > 31) {
+            printf("Date is invalid\n");
+            return;
+        }
+    }
+
+    printf("Date is valid\n");
+}
+
+int main() {
+    validateDate();
+    return 0;
+}
+```
+ Output:
+#<img width="564" height="244" alt="516078478-bbf5d2a0-a137-4c35-b247-0920f61930e7" src="https://github.com/user-attachments/assets/2cd116be-92f3-466b-90e8-a1347ccf4918" />
+ 
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +144,42 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+```
+#include <stdio.h>
+
+int max(int num1, int num2) {
+    if (num1 > num2)
+        return num1;
+    else
+        return num2;
+}
+
+int min(int num1, int num2) {
+    if (num1 < num2)
+        return num1;
+    else
+        return num2;
+}
+
+int main() {
+    int num1, num2, maximum, minimum;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &num1, &num2);
+
+    maximum = max(num1, num2);
+    minimum = min(num1, num2);
+
+    printf("Maximum: %d\n", maximum);
+    printf("Minimum: %d\n", minimum);
+
+    return 0;
+}
+```
 # Output:
+
+<img width="413" height="259" alt="516078627-7f7b9808-39ed-4d77-add8-debe4d67efcd" src="https://github.com/user-attachments/assets/965d3252-e355-473d-9ebd-072f4116279f" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +227,43 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+```
+#include <stdio.h>
+
+float celtof();
+float ftocel();
+
+int main() {
+    float fahrenheit, celsius;
+
+    fahrenheit = celtof();
+    printf("Temperature in Fahrenheit: %.2f°F\n", fahrenheit);
+
+    celsius = ftocel();
+    printf("Temperature in Celsius: %.2f°C\n", celsius);
+
+    return 0;
+}
+
+float celtof() {
+    float C, F;
+    printf("Enter temperature in Celsius: ");
+    scanf("%f", &C);
+    F = (C * 9 / 5.0) + 32;
+    return F;
+}
+
+float ftocel() {
+    float f, celsius;
+    printf("Enter temperature in Fahrenheit: ");
+    scanf("%f", &f);
+    celsius = (f - 32) * 5 / 9.0;
+    return celsius;
+}
+```
 # Output:
+<img width="458" height="286" alt="516079020-12333986-2b10-42a7-ab26-14a0b02ffa6b" src="https://github.com/user-attachments/assets/35038a91-128d-49bd-8276-6854dfe54f1b" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +311,54 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+```
+#include <stdio.h>
+
+#define R 4
+#define C 4
+
+void spiralPrint(int m, int n, int a[R][C]) {
+    int k = 0, l = 0;
+    while (k < m && l < n) {
+
+        for (int i = l; i < n; i++)
+            printf("%d ", a[k][i]);
+        k++;
+
+        for (int i = k; i < m; i++)
+            printf("%d ", a[i][n-1]);
+        n--;
+
+        if (k < m) {
+            for (int i = n-1; i >= l; i--)
+                printf("%d ", a[m-1][i]);
+            m--;
+        }
+
+        if (l < n) {
+            for (int i = m-1; i >= k; i--)
+                printf("%d ", a[i][l]);
+            l++;
+        }
+    }
+}
+
+int main() {
+    int a[R][C] = {
+        {1, 2, 3, 4},
+        {5, 6, 7, 8},
+        {9, 10, 11, 12},
+        {13, 14, 15, 16}
+    };
+
+    printf("Spiral order: ");
+    spiralPrint(R, C, a);
+    return 0;
+}
+```
 # Output:
+<img width="753" height="263" alt="516079325-9c8bdd8d-1202-4319-9c07-0803495b4cbf" src="https://github.com/user-attachments/assets/00d41d3d-081b-4135-b1cf-f2de1fd6f588" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +393,42 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+```
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+
+void convertFirstCLastC(char str[]) {
+    int len = strlen(str);
+
+    str[0] = toupper(str[0]);
+
+    for (int i = 1; i < len - 1; i++) {
+        if (str[i] == ' ') {
+
+            str[i-1] = toupper(str[i-1]);
+            str[i+1] = toupper(str[i+1]);
+        }
+    }
+
+    str[len-1] = toupper(str[len-1]);
+}
+
+int main() {
+    char str[100];
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+    str[strcspn(str, "\n")] = 0; 
+    
+    convertFirstCLastC(str);
+
+    printf("Modified string: %s\n", str);
+    return 0;
+}
+```
 # Output:
+<img width="472" height="218" alt="516079762-c05ed65f-fabf-47be-87cf-380c78a74464" src="https://github.com/user-attachments/assets/ce98dcf6-3507-4f7c-9dfa-5c9f81e831fc" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
-
